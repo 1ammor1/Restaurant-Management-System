@@ -1,0 +1,26 @@
+package com.example.restaurant.dto.auth;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * Registration Request DTO
+ * 
+ * Used for user registration.
+ * Contains username and password.
+ */
+@Getter
+@Setter
+public class RegisterRequest {
+    
+    @NotBlank(message = "username.required")
+    @Size(min = 3, max = 50, message = "username.size")
+    private String username;
+
+    @NotBlank(message = "password.required")
+    @Size(min = 5, message = "password.min.size")
+    private String password;
+}
+
